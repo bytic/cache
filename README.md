@@ -11,6 +11,10 @@
 [![StyleCI](https://styleci.io/repos/118474281/shield?branch=master)](https://styleci.io/repos/118474281)
 [![Total Downloads](https://img.shields.io/packagist/dt/bytic/cache.svg?style=flat-square)](https://packagist.org/packages/bytic/cache)
 
+### Compatibility
+
+Symfony Cache 6, 7, and 8 are supported. Symfony Cache 8 requires PHP 8.4 or newer; Composer selects a compatible Symfony version for the installed PHP version.
+
 ### Inspiration
 * https://github.com/illuminate/cache
 * 
