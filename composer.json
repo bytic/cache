@@ -28,6 +28,11 @@
     "bytic/container": "^1.0|^2.0",
     "bytic/config": "^1.0|^2.0"
   },
+  "suggest": {
+    "ext-apcu": "To use the apcu driver",
+    "ext-pdo": "To use the database driver",
+    "ext-redis": "To use the redis driver"
+  },
   "autoload": {
     "psr-4": {
       "Nip\\Cache\\": "src"
