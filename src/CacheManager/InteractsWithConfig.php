@@ -15,15 +15,15 @@ trait InteractsWithConfig
      */
     protected function getConfigStore($name, $default = null)
     {
-        return $this->getConfig('stores.' . $name, $default = null);
+        return $this->getConfig('stores.' . $name, $default);
     }
 
     /**
-     * Get the filesystem connection configuration.
+     * Get a value from the cache configuration. Nested values are returned as arrays.
      *
      * @param string $name
-     * @param null $default
-     * @return array
+     * @param mixed $default
+     * @return mixed
      */
     protected function getConfig($name, $default = null)
     {
@@ -40,6 +40,9 @@ trait InteractsWithConfig
             return $default;
         }
 
-        return $config->get($configName)->toArray();
+        $value = $config->get($configName);
+
+        // Single values, such as the name of the default store, are not Config objects
+        return is_object($value) && method_exists($value, 'toArray') ? $value->toArray() : $value;
     }
 }
