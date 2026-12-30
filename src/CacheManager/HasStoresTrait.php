@@ -4,6 +4,10 @@ namespace Nip\Cache\CacheManager;
 
 use InvalidArgumentException;
 use Nip\Cache\Stores\Repository;
+use Symfony\Component\Cache\Adapter\AdapterInterface;
+use Symfony\Component\Cache\Adapter\ProxyAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapter;
+use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 
 /**
  * Trait HasRepositoryTrait
@@ -68,9 +72,14 @@ trait HasStoresTrait
             }
         }
 
-        return $this->repository(
-            $this->createDriver($config['driver'], $config)
-        );
+        $driver = $this->createDriver($config['driver'], $config);
+        if (!empty($config['tags']) && !$driver instanceof TagAwareAdapterInterface) {
+            $driver = new TagAwareAdapter(
+                $driver instanceof AdapterInterface ? $driver : new ProxyAdapter($driver)
+            );
+        }
+
+        return $this->repository($driver);
     }
 
     /**
